@@ -1,5 +1,7 @@
 # Tandem
 
+Inspired by [BinAssist](https://github.com/symgraph/BinAssist) and [binja-codemode-mcp](https://github.com/akrutsinger/binja-codemode-mcp).  
+
 An MCP server that puts Binary Ninja and Ghidra side by side for a language model. Claude Desktop (or any MCP
 client) opens a binary in both, reads both decompilations, sees where they disagree, and writes names, types, structs
 and comments into **both** databases. The same analysis can run unattended with a local model behind LiteLLM, vLLM or
