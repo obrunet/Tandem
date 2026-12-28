@@ -1,0 +1,63 @@
+# Tandem. Everything here is optional; the values shown are the defaults unless noted.
+
+#data_dir = "/home/you/.local/share/tandem"
+
+# Which [llm.*] section to use when none is named.
+#default_llm = "vllm"
+
+[binja]
+#install_dir = "/opt/binaryninja"
+# Work in the running GUI instead of a headless process (example, off by default):
+#gui_url = "http://127.0.0.1:24642/mcp"
+#gui_token = "the value of ui.mcp.token"
+
+[ghidra]
+#install_dir = "/opt/ghidra_12.2_PUBLIC"
+
+[code]
+#timeout_seconds = 120
+#max_output_chars = 24000
+# "auto" uses bubblewrap when it works, "on" insists on it, "off" never does.
+#sandbox = "auto"
+# Point this at a virtualenv to give scripts z3, capstone, pycryptodome...
+#python = "/usr/bin/python3"
+# Allow bn.exec() and gh.exec(), which run with your full rights: for Claude...
+#native = true
+# ...and for the unattended agent.
+#agent_native = false
+
+[analysis]
+#min_confidence = 0.6
+#max_functions = 25
+#max_code_chars = 16000
+#max_agent_steps = 25
+
+# Models for `tandem analyze`, `tandem ask` and ai.* in scripts. Any OpenAI-compatible server works.
+
+#[llm.vllm]
+#base_url = "http://localhost:8000/v1"
+#model = "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+#temperature = 0.2
+#max_tokens = 8192
+# "native" needs vLLM started with --enable-auto-tool-choice --tool-call-parser ...; "text" always works.
+#tool_mode = "text"
+# "schema", "object" or "prompt"
+#json_mode = "schema"
+#context_chars = 100000
+
+#[llm.litellm]
+#base_url = "http://localhost:4000/v1"
+#model = "your-model-alias"
+#api_key_env = "LITELLM_API_KEY"
+
+#[llm.openrouter]
+#base_url = "https://openrouter.ai/api/v1"
+#model = "vendor/model"
+#api_key_env = "OPENROUTER_API_KEY"
+#reasoning_effort = "medium"
+#extra_body = { provider = { data_collection = "deny" } }
+
+# Vector search in reference documents; without it, search is by words.
+#[embeddings]
+#base_url = "http://localhost:8001/v1"
+#model = "BAAI/bge-m3"
